@@ -1,0 +1,116 @@
+/* =====================================================
+   REGISTER PAGE SPECIFIC STYLES
+   (Base styles in Login.css)
+   ===================================================== */
+
+.register-page .auth-container {
+  max-width: 960px;
+}
+
+@media (min-width: 768px) {
+  .register-container {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .register-info {
+    order: -1;
+  }
+
+  .register-card {
+    overflow-y: auto;
+    max-height: 90vh;
+  }
+}
+
+/* --- Role Selector --- */
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3);
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border: 2px solid var(--color-border-dark);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background-color: var(--color-white);
+}
+
+.role-option:hover {
+  border-color: var(--color-blue-light);
+  background-color: var(--color-blue-pale);
+}
+
+.role-option.selected {
+  border-color: var(--color-blue);
+  background: linear-gradient(135deg, var(--color-blue-pale), #eff6ff);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+}
+
+.role-radio {
+  display: none;
+}
+
+.role-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.role-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.role-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray);
+}
+
+/* --- Password Strength --- */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-2);
+}
+
+.password-strength-bar {
+  flex: 1;
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.password-strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: all var(--transition-base);
+}
+
+.password-strength-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .role-selector {
+    grid-template-columns: 1fr;
+  }
+}

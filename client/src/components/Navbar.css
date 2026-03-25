@@ -1,0 +1,330 @@
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  background-color: var(--color-dark);
+  border-bottom: 2px solid var(--color-blue);
+  transition: box-shadow var(--transition-base);
+}
+
+.navbar-scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+/* --- Logo --- */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo:hover {
+  opacity: 0.9;
+}
+
+.navbar-logo-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.navbar-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-main {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+}
+
+.logo-sub {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-yellow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --- Desktop Links --- */
+.navbar-links {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .navbar-links {
+    display: flex;
+  }
+}
+
+.nav-link {
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link.active {
+  color: var(--color-yellow);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* --- Desktop Auth --- */
+.navbar-auth {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .navbar-auth {
+    display: flex;
+  }
+}
+
+.navbar-auth .btn-outline {
+  color: #94a3b8;
+  border-color: #475569;
+}
+
+.navbar-auth .btn-outline:hover {
+  color: var(--color-white);
+  border-color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.navbar-avatar {
+  background: linear-gradient(135deg, var(--color-yellow) 0%, var(--color-yellow-light) 100%);
+  color: var(--color-dark);
+}
+
+.navbar-user-info {
+  display: none;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .navbar-user-info {
+    display: flex;
+  }
+}
+
+.navbar-username {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.navbar-role {
+  font-size: var(--font-size-xs);
+  color: var(--color-yellow);
+}
+
+.navbar-auth .btn-ghost {
+  color: #94a3b8;
+}
+
+.navbar-auth .btn-ghost:hover {
+  color: var(--color-error);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* --- Hamburger Button --- */
+.navbar-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .navbar-hamburger {
+    display: none;
+  }
+}
+
+.navbar-hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-white);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+.navbar-hamburger.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.navbar-hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar-hamburger.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* --- Mobile Menu --- */
+.navbar-mobile-menu {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  background-color: var(--color-dark);
+  border-bottom: 2px solid var(--color-blue);
+  padding: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-base);
+  z-index: 999;
+  max-height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+}
+
+.navbar-mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+}
+
+.mobile-nav-link.active {
+  color: var(--color-yellow);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.mobile-menu-divider {
+  height: 1px;
+  background-color: #334155;
+  margin: var(--spacing-2) 0;
+}
+
+.mobile-user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
+.mobile-username {
+  font-weight: 600;
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.mobile-role {
+  font-size: var(--font-size-xs);
+  color: var(--color-yellow);
+}
+
+.mobile-create-btn {
+  color: var(--color-yellow) !important;
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.mobile-register {
+  color: var(--color-blue-light) !important;
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.mobile-logout {
+  color: #f87171 !important;
+}
+
+.mobile-logout:hover {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  color: #f87171 !important;
+}
+
+/* --- Overlay --- */
+.navbar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  top: var(--navbar-height);
+}
+
+@media (min-width: 768px) {
+  .navbar-mobile-menu,
+  .navbar-overlay {
+    display: none;
+  }
+}

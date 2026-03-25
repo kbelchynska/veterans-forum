@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
-const laws = [
+const LAWS_UK = [
   {
     id: 1,
     number: 'Закон України № 3551-XII',
@@ -30,7 +31,7 @@ const laws = [
       {
         number: 'Стаття 15',
         title: 'Медичне обслуговування',
-        text: 'Інваліди війни мають право на безоплатну медичну допомогу у державних закладах охорони здоров\'я, включаючи першочергове обслуговування та безкоштовні ліки.',
+        text: "Інваліди війни мають право на безоплатну медичну допомогу у державних закладах охорони здоров'я, включаючи першочергове обслуговування та безкоштовні ліки.",
       },
     ],
   },
@@ -38,17 +39,16 @@ const laws = [
     id: 2,
     number: 'Закон України № 2598-IX',
     title: 'Про соціальний і правовий захист осіб, звільнених з військової служби',
-    date: ''
-    + '2022 р.',
+    date: '2022 р.',
     icon: '⚖️',
     color: '#10b981',
     summary:
-      'Закон встановлює систему соціального і правового захисту військовослужбовців, звільнених з військової служби у зв\'язку із захистом України, та членів їх сімей.',
+      "Закон встановлює систему соціального і правового захисту військовослужбовців, звільнених з військової служби у зв'язку із захистом України, та членів їх сімей.",
     articles: [
       {
         number: 'Стаття 6',
         title: 'Одноразова грошова допомога',
-        text: 'Військовослужбовцям, звільненим з військової служби за станом здоров\'я у зв\'язку з пораненням, контузією або каліцтвом, виплачується одноразова грошова допомога.',
+        text: "Військовослужбовцям, звільненим з військової служби за станом здоров'я у зв'язку з пораненням, контузією або каліцтвом, виплачується одноразова грошова допомога.",
       },
       {
         number: 'Стаття 9',
@@ -70,12 +70,12 @@ const laws = [
   {
     id: 3,
     number: 'Закон України № 1437-IX',
-    title: 'Про реабілітацію у сфері охорони здоров\'я',
+    title: "Про реабілітацію у сфері охорони здоров'я",
     date: '3 лютого 2021 р.',
     icon: '🏥',
     color: '#f59e0b',
     summary:
-      'Закон регулює правові, організаційні та фінансові основи надання реабілітаційних послуг особам з інвалідністю, зокрема ветеранам, та встановлює права пацієнтів.',
+      "Закон регулює правові, організаційні та фінансові основи надання реабілітаційних послуг особам з інвалідністю, зокрема ветеранам, та встановлює права пацієнтів.",
     articles: [
       {
         number: 'Стаття 4',
@@ -107,7 +107,7 @@ const laws = [
     icon: '🎖️',
     color: '#8b5cf6',
     summary:
-      'Сучасний базовий закон, що визначає правовий статус ветеранів, встановлює основи державної ветеранської політики та систему заходів державної підтримки.',
+      "Сучасний базовий закон, що визначає правовий статус ветеранів, встановлює основи державної ветеранської політики та систему заходів державної підтримки.",
     articles: [
       {
         number: 'Стаття 5',
@@ -133,8 +133,142 @@ const laws = [
   },
 ];
 
+const LAWS_EN = [
+  {
+    id: 1,
+    number: 'Law of Ukraine No. 3551-XII',
+    title: 'On the Status of War Veterans, Guarantees of Their Social Protection',
+    date: 'October 22, 1993',
+    icon: '📜',
+    color: '#1a56db',
+    summary:
+      'The basic law defining the concept of a war veteran and establishing a system of benefits and guarantees for combat participants, war invalids, and their family members.',
+    articles: [
+      {
+        number: 'Article 7',
+        title: 'Status of Combat Participant',
+        text: 'Combat participants are recognized as military personnel who participated in the defense of the Fatherland or in other combat operations on the territory of other states. They are issued an identification document of the established form.',
+      },
+      {
+        number: 'Article 12',
+        title: 'Tax Benefits',
+        text: 'Combat participants are exempt from paying land tax and are exempt from land charges for plots on which their homes are located.',
+      },
+      {
+        number: 'Article 14',
+        title: 'Transport Benefits',
+        text: 'Invalids of groups I and II as a result of combat participation are entitled to free travel on public urban transport.',
+      },
+      {
+        number: 'Article 15',
+        title: 'Medical Care',
+        text: 'War invalids are entitled to free medical care in state healthcare institutions, including priority service and free medicines.',
+      },
+    ],
+  },
+  {
+    id: 2,
+    number: 'Law of Ukraine No. 2598-IX',
+    title: 'On Social and Legal Protection of Persons Discharged from Military Service',
+    date: '2022',
+    icon: '⚖️',
+    color: '#10b981',
+    summary:
+      'The law establishes a system of social and legal protection for military personnel discharged from military service in connection with the defense of Ukraine and their family members.',
+    articles: [
+      {
+        number: 'Article 6',
+        title: 'One-time Cash Assistance',
+        text: 'Military personnel discharged from military service due to health reasons related to wounds, concussions, or injury are paid a one-time cash benefit.',
+      },
+      {
+        number: 'Article 9',
+        title: 'Housing Provision',
+        text: 'Persons discharged from military service are on the housing register and are entitled to priority receipt of housing from the state.',
+      },
+      {
+        number: 'Article 11',
+        title: 'Pension Provision',
+        text: 'Pensions for veterans are assigned taking into account their combat experience and wounds received, with an increased accrual coefficient.',
+      },
+      {
+        number: 'Article 13',
+        title: 'Free Legal Aid',
+        text: 'Veterans are entitled to free secondary legal aid in the scope provided by the Law of Ukraine "On Free Legal Aid".',
+      },
+    ],
+  },
+  {
+    id: 3,
+    number: 'Law of Ukraine No. 1437-IX',
+    title: 'On Rehabilitation in Health Care',
+    date: 'February 3, 2021',
+    icon: '🏥',
+    color: '#f59e0b',
+    summary:
+      'The law regulates the legal, organizational, and financial foundations of rehabilitation services for persons with disabilities, including veterans, and establishes patient rights.',
+    articles: [
+      {
+        number: 'Article 4',
+        title: 'Right to Rehabilitation',
+        text: 'Every person who has acquired a disability due to illness or injury has the right to comprehensive medical rehabilitation at the expense of the state budget.',
+      },
+      {
+        number: 'Article 17',
+        title: 'Physical Rehabilitation',
+        text: 'Veterans are entitled to free prosthetics and orthotics, including modern bionic prostheses, under rehabilitation technical means programs.',
+      },
+      {
+        number: 'Article 22',
+        title: 'Psychological Rehabilitation',
+        text: 'Persons affected by combat operations are provided with psychological rehabilitation, including PTSD treatment and psychosocial support.',
+      },
+      {
+        number: 'Article 28',
+        title: 'Sanatorium Treatment',
+        text: 'Invalids as a result of combat operations are entitled to annual free sanatorium treatment based on medical indications.',
+      },
+    ],
+  },
+  {
+    id: 4,
+    number: 'Law of Ukraine No. 2881-IX',
+    title: 'On Veterans',
+    date: '2023',
+    icon: '🎖️',
+    color: '#8b5cf6',
+    summary:
+      'The modern basic law defining the legal status of veterans, establishing the foundations of state veteran policy and a system of state support measures.',
+    articles: [
+      {
+        number: 'Article 5',
+        title: 'Definition of Veteran',
+        text: 'A veteran is a natural person who served in the military or performed tasks in combat conditions and defended the sovereignty and territorial integrity of Ukraine.',
+      },
+      {
+        number: 'Article 8',
+        title: 'Social Adaptation',
+        text: 'The state provides a set of social adaptation measures for veterans: psychological support, educational programs, and employment assistance.',
+      },
+      {
+        number: 'Article 15',
+        title: 'Veterans Fund',
+        text: 'A special fund is created to finance veteran support programs, whose resources are directed toward implementing veteran policy.',
+      },
+      {
+        number: 'Article 19',
+        title: 'Compensation and Payments',
+        text: 'Veterans are entitled to monthly cash assistance from the state, the amount of which is determined based on category and degree of combat participation.',
+      },
+    ],
+  },
+];
+
 const LawsPage: React.FC = () => {
+  const { language, t } = useLanguage();
   const [openLaw, setOpenLaw] = useState<number | null>(null);
+
+  const laws = language === 'uk' ? LAWS_UK : LAWS_EN;
 
   const toggleLaw = (id: number) => {
     setOpenLaw(openLaw === id ? null : id);
@@ -163,7 +297,7 @@ const LawsPage: React.FC = () => {
               fontWeight: '500',
               marginBottom: '1.25rem',
             }}>
-              📋 Законодавство
+              📋 {t.nav.laws}
             </div>
             <h1 style={{
               fontSize: '2.25rem',
@@ -172,12 +306,10 @@ const LawsPage: React.FC = () => {
               letterSpacing: '-0.01em',
               marginBottom: '1rem',
             }}>
-              Законодавство України<br />
-              <span style={{ color: '#f59e0b' }}>про ветеранів</span>
+              {t.laws.hero.title}
             </h1>
             <p style={{ fontSize: '1.125rem', color: '#94a3b8', lineHeight: '1.7' }}>
-              Основні нормативно-правові акти, що регулюють права та соціальний захист
-              ветеранів України. Знайте свої права.
+              {t.laws.hero.subtitle}
             </p>
           </div>
         </div>
@@ -257,7 +389,7 @@ const LawsPage: React.FC = () => {
               {openLaw === law.id && (
                 <div style={{ padding: '1.5rem' }}>
                   <h4 style={{ fontSize: '0.875rem', fontWeight: '700', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-                    Ключові статті
+                    {t.laws.articles}
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                     {law.articles.map((article, idx) => (
@@ -293,9 +425,7 @@ const LawsPage: React.FC = () => {
                   </div>
                   <div style={{ marginTop: '1.25rem', padding: '1rem', background: '#eff6ff', borderRadius: '0.75rem', border: '1px solid #bfdbfe' }}>
                     <p style={{ fontSize: '0.875rem', color: '#1e40af' }}>
-                      💡 <strong>Зверніть увагу:</strong> Для отримання пільг за цим законом необхідно пред'явити відповідне посвідчення.
-                      Зверніться до місцевого відділу соціального захисту або скористайтеся розділом{' '}
-                      <Link to="/?category=legal" style={{ color: '#1a56db', fontWeight: '600' }}>Правова допомога</Link>.
+                      💡 <strong>{t.laws.note}</strong>
                     </p>
                   </div>
                 </div>
@@ -313,13 +443,13 @@ const LawsPage: React.FC = () => {
           color: 'white',
         }}>
           <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>
-            🔍 Офіційні джерела законодавства
+            🔍 {t.footer.resources}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
             {[
-              { url: 'https://zakon.rada.gov.ua', label: 'Верховна Рада України', desc: 'Офіційний портал законодавства' },
-              { url: 'https://mva.gov.ua', label: 'Мінветеранів', desc: 'Міністерство у справах ветеранів' },
-              { url: 'https://veterans.gov.ua', label: 'Портал ветеранів', desc: 'Державний портал послуг для ветеранів' },
+              { url: 'https://zakon.rada.gov.ua', label: language === 'uk' ? 'Верховна Рада України' : 'Verkhovna Rada of Ukraine', desc: language === 'uk' ? 'Офіційний портал законодавства' : 'Official legislation portal' },
+              { url: 'https://mva.gov.ua', label: language === 'uk' ? 'Мінветеранів' : 'Ministry of Veterans Affairs', desc: language === 'uk' ? 'Міністерство у справах ветеранів' : 'Ministry of Veterans Affairs of Ukraine' },
+              { url: 'https://veterans.gov.ua', label: language === 'uk' ? 'Портал ветеранів' : 'Veterans Portal', desc: language === 'uk' ? 'Державний портал послуг для ветеранів' : 'State services portal for veterans' },
             ].map((res) => (
               <a
                 key={res.url}
@@ -346,8 +476,8 @@ const LawsPage: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2.5rem', flexWrap: 'wrap' }}>
-          <Link to="/rights" className="btn btn-primary btn-lg">Права ветеранів →</Link>
-          <Link to="/?category=legal" className="btn btn-outline btn-lg">Правова допомога на форумі</Link>
+          <Link to="/rights" className="btn btn-primary btn-lg">{t.laws.toRights}</Link>
+          <Link to="/?category=legal" className="btn btn-outline btn-lg">{t.footer.legalHelp}</Link>
         </div>
       </div>
     </div>

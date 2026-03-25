@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Login.css';
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
 
   const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/';
 
@@ -28,11 +30,11 @@ const Login: React.FC = () => {
     setError('');
 
     if (!email.trim()) {
-      setError('Введіть email.');
+      setError(t.login.validation.emailRequired);
       return;
     }
     if (!password) {
-      setError('Введіть пароль.');
+      setError(t.login.validation.passwordRequired);
       return;
     }
 
@@ -55,10 +57,10 @@ const Login: React.FC = () => {
           <div className="auth-header">
             <Link to="/" className="auth-logo">
               <span>🇺🇦</span>
-              <span>Форум Ветеранів</span>
+              <span>{t.common.siteTitle}</span>
             </Link>
-            <h1 className="auth-title">Вхід до акаунту</h1>
-            <p className="auth-subtitle">Введіть ваші дані для входу</p>
+            <h1 className="auth-title">{t.login.title}</h1>
+            <p className="auth-subtitle">{t.login.subtitle}</p>
           </div>
 
           {/* Form */}
@@ -72,14 +74,14 @@ const Login: React.FC = () => {
 
             <div className="form-group">
               <label htmlFor="email" className="form-label">
-                Email адреса <span className="required">*</span>
+                {t.login.emailLabel} <span className="required">*</span>
               </label>
               <input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
+                placeholder={t.login.emailPlaceholder}
                 className="form-input"
                 autoComplete="email"
                 required
@@ -89,7 +91,7 @@ const Login: React.FC = () => {
             <div className="form-group">
               <div className="form-label-row">
                 <label htmlFor="password" className="form-label">
-                  Пароль <span className="required">*</span>
+                  {t.login.passwordLabel} <span className="required">*</span>
                 </label>
               </div>
               <div className="password-input-wrapper">
@@ -98,7 +100,7 @@ const Login: React.FC = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Введіть пароль"
+                  placeholder={t.login.passwordPlaceholder}
                   className="form-input password-input"
                   autoComplete="current-password"
                   required
@@ -107,7 +109,7 @@ const Login: React.FC = () => {
                   type="button"
                   className="password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Сховати пароль' : 'Показати пароль'}
+                  aria-label={showPassword ? t.login.hidePassword : t.login.showPassword}
                 >
                   {showPassword ? '🙈' : '👁'}
                 </button>
@@ -122,19 +124,19 @@ const Login: React.FC = () => {
               {loading ? (
                 <>
                   <div className="loading-spinner loading-spinner-sm" style={{ borderTopColor: 'white' }}></div>
-                  Вхід...
+                  {t.login.signingIn}
                 </>
               ) : (
-                'Увійти'
+                t.login.submit
               )}
             </button>
           </form>
 
           <div className="auth-footer">
             <p>
-              Не маєте акаунту?{' '}
+              {t.login.noAccount}{' '}
               <Link to="/register" className="auth-link">
-                Зареєструватися
+                {t.login.registerLink}
               </Link>
             </p>
           </div>
@@ -144,27 +146,26 @@ const Login: React.FC = () => {
         <div className="auth-info">
           <div className="auth-info-content">
             <div className="auth-info-icon">🇺🇦</div>
-            <h2 className="auth-info-title">Ласкаво просимо до спільноти ветеранів</h2>
+            <h2 className="auth-info-title">{t.login.features.title}</h2>
             <p className="auth-info-text">
-              Приєднуйтесь до тисяч ветеранів, які знаходять підтримку, діляться
-              досвідом та допомагають одне одному.
+              {t.login.communityText}
             </p>
             <div className="auth-info-features">
               <div className="auth-info-feature">
                 <span>💬</span>
-                <span>Обговорення та підтримка</span>
+                <span>{t.login.features.f2}</span>
               </div>
               <div className="auth-info-feature">
                 <span>⚖️</span>
-                <span>Правова допомога</span>
+                <span>{t.login.features.f1}</span>
               </div>
               <div className="auth-info-feature">
-                <span>🏥</span>
-                <span>Медична реабілітація</span>
+                <span>❓</span>
+                <span>{t.login.features.f3}</span>
               </div>
               <div className="auth-info-feature">
-                <span>🧠</span>
-                <span>Психологічна підтримка</span>
+                <span>📋</span>
+                <span>{t.login.features.f4}</span>
               </div>
             </div>
           </div>

@@ -4,12 +4,14 @@ import { Post, Category, PostsResponse } from '../types';
 import { postsApi, categoriesApi } from '../services/api';
 import PostCard from '../components/PostCard';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
 
 const POSTS_PER_PAGE = 8;
 
 const Home: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [posts, setPosts] = useState<Post[]>([]);
@@ -51,11 +53,11 @@ const Home: React.FC = () => {
       setTotalPosts(data.total);
       setTotalPages(data.pages);
     } catch {
-      setError('Не вдалося завантажити публікації. Спробуйте пізніше.');
+      setError(t.home.posts.loadError);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     fetchCategories();
@@ -113,7 +115,7 @@ const Home: React.FC = () => {
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
         >
-          ← Попередня
+          ← {t.home.pagination.prev}
         </button>
         {pages.map((p, idx) =>
           p === '...' ? (
@@ -133,7 +135,7 @@ const Home: React.FC = () => {
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
         >
-          Наступна →
+          {t.home.pagination.next} →
         </button>
       </div>
     );
@@ -148,28 +150,27 @@ const Home: React.FC = () => {
           <div className="hero-content">
             <div className="hero-badge">
               <span>🇺🇦</span>
-              <span>Спільнота ветеранів</span>
+              <span>{t.home.hero.community}</span>
             </div>
             <h1 className="hero-title">
-              Форум Ветеранів
-              <span className="hero-title-highlight"> України</span>
+              {t.home.hero.title.replace(t.home.hero.titleHighlight, '')}
+              <span className="hero-title-highlight">{t.home.hero.titleHighlight}</span>
             </h1>
             <p className="hero-subtitle">
-              Місце де ветерани знаходять підтримку, обмінюються досвідом
-              та отримують допомогу. Разом ми долаємо будь-які труднощі.
+              {t.home.hero.subtitle}
             </p>
             <div className="hero-actions">
               {isAuthenticated ? (
                 <Link to="/create-post" className="btn btn-secondary btn-lg">
-                  ✏️ Створити пост
+                  ✏️ {t.nav.createPost}
                 </Link>
               ) : (
                 <>
                   <Link to="/register" className="btn btn-secondary btn-lg">
-                    Приєднатися
+                    {t.home.joinBanner.register}
                   </Link>
                   <Link to="/login" className="btn btn-outline btn-lg hero-login-btn">
-                    Увійти
+                    {t.nav.login}
                   </Link>
                 </>
               )}
@@ -177,17 +178,17 @@ const Home: React.FC = () => {
             <div className="hero-stats">
               <div className="hero-stat">
                 <span className="hero-stat-value">{totalPosts}+</span>
-                <span className="hero-stat-label">Публікацій</span>
+                <span className="hero-stat-label">{t.home.hero.statPosts}</span>
               </div>
               <div className="hero-stat-divider"></div>
               <div className="hero-stat">
                 <span className="hero-stat-value">8</span>
-                <span className="hero-stat-label">Категорій</span>
+                <span className="hero-stat-label">{t.home.hero.statCategories}</span>
               </div>
               <div className="hero-stat-divider"></div>
               <div className="hero-stat">
                 <span className="hero-stat-value">24/7</span>
-                <span className="hero-stat-label">Підтримка</span>
+                <span className="hero-stat-label">{t.home.hero.statSupport}</span>
               </div>
             </div>
           </div>
@@ -198,13 +199,13 @@ const Home: React.FC = () => {
       <section className="categories-section page-section-sm">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Розділи форуму</h2>
+            <h2 className="section-title">{t.home.categories.title}</h2>
             {selectedCategory && (
               <button
                 className="btn btn-ghost btn-sm"
                 onClick={() => handleCategoryClick('')}
               >
-                ✕ Скинути фільтр
+                {t.home.categories.resetFilter}
               </button>
             )}
           </div>
@@ -241,17 +242,17 @@ const Home: React.FC = () => {
             <div className="section-header">
               <h2 className="section-title">
                 {selectedCategory
-                  ? categories.find((c) => c.slug === selectedCategory)?.name || 'Публікації'
+                  ? categories.find((c) => c.slug === selectedCategory)?.name || t.home.posts.postsLabel
                   : searchQuery
-                  ? `Результати пошуку: "${searchQuery}"`
-                  : 'Останні публікації'}
+                  ? `${t.home.posts.searchResultsLabel}: "${searchQuery}"`
+                  : t.home.posts.title}
                 {!loading && (
                   <span className="posts-count"> ({totalPosts})</span>
                 )}
               </h2>
               {isAuthenticated && (
                 <Link to="/create-post" className="btn btn-primary btn-sm">
-                  + Нова публікація
+                  + {t.home.posts.createFirst}
                 </Link>
               )}
             </div>
@@ -263,7 +264,7 @@ const Home: React.FC = () => {
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Пошук по публікаціях..."
+                  placeholder={t.home.posts.searchPlaceholder}
                   className="search-input"
                 />
                 {searchInput && (
@@ -284,7 +285,7 @@ const Home: React.FC = () => {
                 )}
               </div>
               <button type="submit" className="btn btn-primary">
-                Знайти
+                {t.home.posts.find}
               </button>
             </form>
           </div>
@@ -306,17 +307,17 @@ const Home: React.FC = () => {
           ) : posts.length === 0 ? (
             <div className="empty-state">
               <span className="empty-state-icon">📭</span>
-              <h3>Публікацій не знайдено</h3>
+              <h3>{t.home.posts.noResults}</h3>
               <p>
                 {searchQuery
-                  ? `За запитом "${searchQuery}" нічого не знайдено.`
+                  ? t.home.posts.nothingFound
                   : selectedCategory
-                  ? 'У цьому розділі ще немає публікацій.'
-                  : 'Поки що немає жодної публікації.'}
+                  ? t.home.posts.emptyCategoryText
+                  : t.home.posts.noResultsSub}
               </p>
               {isAuthenticated && (
                 <Link to="/create-post" className="btn btn-primary">
-                  Написати першим
+                  {t.home.posts.createFirst}
                 </Link>
               )}
             </div>
@@ -339,18 +340,15 @@ const Home: React.FC = () => {
           <div className="container">
             <div className="join-banner">
               <div className="join-banner-content">
-                <h3>Приєднуйтесь до спільноти</h3>
-                <p>
-                  Зареєструйтесь щоб задавати питання, ділитися досвідом
-                  та отримувати підтримку від інших ветеранів.
-                </p>
+                <h3>{t.home.joinBanner.title}</h3>
+                <p>{t.home.joinBanner.subtitle}</p>
               </div>
               <div className="join-banner-actions">
                 <Link to="/register" className="btn btn-secondary btn-lg">
-                  Зареєструватися
+                  {t.home.joinBanner.register}
                 </Link>
                 <Link to="/login" className="btn btn-outline btn-lg">
-                  Вже є акаунт
+                  {t.nav.login}
                 </Link>
               </div>
             </div>

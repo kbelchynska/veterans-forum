@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuth();
+  const { t, language, toggleLanguage } = useLanguage();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -37,9 +39,9 @@ const Navbar: React.FC = () => {
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'veteran': return 'Ветеран';
-      case 'admin': return 'Адмін';
-      default: return 'Користувач';
+      case 'veteran': return t.common.veteran;
+      case 'admin': return t.common.admin;
+      default: return t.common.user;
     }
   };
 
@@ -58,25 +60,28 @@ const Navbar: React.FC = () => {
         {/* Desktop Nav Links */}
         <div className="navbar-links">
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Форум
+            {t.nav.forum}
           </NavLink>
           <NavLink to="/rights" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Права
+            {t.nav.rights}
           </NavLink>
           <NavLink to="/laws" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Закони
+            {t.nav.laws}
           </NavLink>
           <NavLink to="/info" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Правила
+            {t.nav.rules}
           </NavLink>
         </div>
 
         {/* Desktop Auth */}
         <div className="navbar-auth">
+          <button className="lang-toggle" onClick={toggleLanguage}>
+            {language === 'uk' ? 'EN' : 'UA'}
+          </button>
           {isAuthenticated && user ? (
             <>
               <Link to="/create-post" className="btn btn-secondary btn-sm">
-                + Новий пост
+                + {t.nav.createPost}
               </Link>
               <div className="navbar-user">
                 <div className="avatar avatar-sm navbar-avatar">
@@ -87,17 +92,17 @@ const Navbar: React.FC = () => {
                   <span className="navbar-role">{getRoleLabel(user.role)}</span>
                 </div>
                 <button onClick={handleLogout} className="btn btn-ghost btn-sm">
-                  Вийти
+                  {t.nav.logout}
                 </button>
               </div>
             </>
           ) : (
             <>
               <Link to="/login" className="btn btn-outline btn-sm">
-                Увійти
+                {t.nav.login}
               </Link>
               <Link to="/register" className="btn btn-primary btn-sm">
-                Реєстрація
+                {t.nav.register}
               </Link>
             </>
           )}
@@ -124,31 +129,35 @@ const Navbar: React.FC = () => {
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
           onClick={() => setMenuOpen(false)}
         >
-          🏠 Форум
+          🏠 {t.nav.forum}
         </NavLink>
         <NavLink
           to="/rights"
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
           onClick={() => setMenuOpen(false)}
         >
-          ⚖️ Права
+          ⚖️ {t.nav.rights}
         </NavLink>
         <NavLink
           to="/laws"
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
           onClick={() => setMenuOpen(false)}
         >
-          📋 Закони
+          📋 {t.nav.laws}
         </NavLink>
         <NavLink
           to="/info"
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
           onClick={() => setMenuOpen(false)}
         >
-          ℹ️ Правила
+          ℹ️ {t.nav.rules}
         </NavLink>
 
         <div className="mobile-menu-divider"></div>
+
+        <button className="lang-toggle" onClick={toggleLanguage} style={{ margin: '4px 16px' }}>
+          {language === 'uk' ? 'EN' : 'UA'}
+        </button>
 
         {isAuthenticated && user ? (
           <>
@@ -166,10 +175,10 @@ const Navbar: React.FC = () => {
               className="mobile-nav-link mobile-create-btn"
               onClick={() => setMenuOpen(false)}
             >
-              ✏️ Новий пост
+              ✏️ {t.nav.createPost}
             </Link>
             <button onClick={handleLogout} className="mobile-nav-link mobile-logout">
-              🚪 Вийти
+              🚪 {t.nav.logout}
             </button>
           </>
         ) : (
@@ -179,14 +188,14 @@ const Navbar: React.FC = () => {
               className="mobile-nav-link"
               onClick={() => setMenuOpen(false)}
             >
-              🔑 Увійти
+              🔑 {t.nav.login}
             </Link>
             <Link
               to="/register"
               className="mobile-nav-link mobile-register"
               onClick={() => setMenuOpen(false)}
             >
-              📝 Реєстрація
+              📝 {t.nav.register}
             </Link>
           </>
         )}

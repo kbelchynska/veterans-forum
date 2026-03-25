@@ -134,7 +134,11 @@
 }
 
 .navbar-avatar {
-  background: linear-gradient(135deg, var(--color-yellow) 0%, var(--color-yellow-light) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-yellow) 0%,
+    var(--color-yellow-light) 100%
+  );
   color: var(--color-dark);
 }
 
@@ -320,6 +324,29 @@
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 998;
   top: var(--navbar-height);
+}
+
+.lang-toggle {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-white);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.lang-toggle:hover {
+  background: var(--color-primary);
+  color: white;
+}
+.navbar.scrolled .lang-toggle {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 @media (min-width: 768px) {

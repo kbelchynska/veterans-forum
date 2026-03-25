@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Register.css';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
 
   const [formData, setFormData] = useState({
     username: '',
@@ -42,29 +44,29 @@ const Register: React.FC = () => {
     const errors: Record<string, string> = {};
 
     if (!formData.username.trim()) {
-      errors.username = "Введіть ім'я користувача.";
+      errors.username = t.register.validation.usernameRequired;
     } else if (formData.username.trim().length < 3) {
-      errors.username = "Ім'я має містити мінімум 3 символи.";
+      errors.username = t.register.validation.usernameMin;
     } else if (formData.username.trim().length > 30) {
-      errors.username = "Ім'я має містити максимум 30 символів.";
+      errors.username = t.register.validation.usernameMax;
     }
 
     if (!formData.email.trim()) {
-      errors.email = 'Введіть email адресу.';
+      errors.email = t.register.validation.emailRequired;
     } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
-      errors.email = 'Введіть коректну email адресу.';
+      errors.email = t.register.validation.emailInvalid;
     }
 
     if (!formData.password) {
-      errors.password = 'Введіть пароль.';
+      errors.password = t.register.validation.passwordRequired;
     } else if (formData.password.length < 6) {
-      errors.password = 'Пароль має містити мінімум 6 символів.';
+      errors.password = t.register.validation.passwordMin;
     }
 
     if (!formData.confirmPassword) {
-      errors.confirmPassword = 'Підтвердіть пароль.';
+      errors.confirmPassword = t.register.validation.confirmRequired;
     } else if (formData.password !== formData.confirmPassword) {
-      errors.confirmPassword = 'Паролі не співпадають.';
+      errors.confirmPassword = t.register.validation.passwordMismatch;
     }
 
     setFieldErrors(errors);
@@ -95,10 +97,10 @@ const Register: React.FC = () => {
 
   const getPasswordStrength = (password: string): { label: string; color: string; width: string } => {
     if (!password) return { label: '', color: 'transparent', width: '0%' };
-    if (password.length < 6) return { label: 'Слабкий', color: '#ef4444', width: '25%' };
-    if (password.length < 10) return { label: 'Середній', color: '#f59e0b', width: '50%' };
-    if (password.length < 14) return { label: 'Сильний', color: '#10b981', width: '75%' };
-    return { label: 'Дуже сильний', color: '#059669', width: '100%' };
+    if (password.length < 6) return { label: t.register.passwordStrength.weak, color: '#ef4444', width: '25%' };
+    if (password.length < 10) return { label: t.register.passwordStrength.fair, color: '#f59e0b', width: '50%' };
+    if (password.length < 14) return { label: t.register.passwordStrength.good, color: '#10b981', width: '75%' };
+    return { label: t.register.passwordStrength.strong, color: '#059669', width: '100%' };
   };
 
   const passwordStrength = getPasswordStrength(formData.password);
@@ -110,27 +112,26 @@ const Register: React.FC = () => {
         <div className="auth-info register-info">
           <div className="auth-info-content">
             <div className="auth-info-icon">🦸</div>
-            <h2 className="auth-info-title">Ваша мужність — наша спільна сила</h2>
+            <h2 className="auth-info-title">{t.register.benefits.title}</h2>
             <p className="auth-info-text">
-              Зареєструйтесь як ветеран або звичайний користувач, щоб
-              отримати доступ до всіх можливостей форуму.
+              {t.register.communityText}
             </p>
             <div className="auth-info-features">
               <div className="auth-info-feature">
                 <span>🎖️</span>
-                <span>Спеціальний статус для ветеранів</span>
+                <span>{t.register.benefits.b2}</span>
               </div>
               <div className="auth-info-feature">
                 <span>🔒</span>
-                <span>Безпечна та конфіденційна спільнота</span>
+                <span>{t.register.benefits.b4}</span>
               </div>
               <div className="auth-info-feature">
                 <span>🤝</span>
-                <span>Взаємна підтримка та допомога</span>
+                <span>{t.register.benefits.b1}</span>
               </div>
               <div className="auth-info-feature">
                 <span>📚</span>
-                <span>Доступ до корисних ресурсів</span>
+                <span>{t.register.benefits.b3}</span>
               </div>
             </div>
           </div>
@@ -141,10 +142,10 @@ const Register: React.FC = () => {
           <div className="auth-header">
             <Link to="/" className="auth-logo">
               <span>🇺🇦</span>
-              <span>Форум Ветеранів</span>
+              <span>{t.common.siteTitle}</span>
             </Link>
-            <h1 className="auth-title">Реєстрація</h1>
-            <p className="auth-subtitle">Створіть свій акаунт</p>
+            <h1 className="auth-title">{t.register.title}</h1>
+            <p className="auth-subtitle">{t.register.subtitle}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="auth-form">
@@ -158,7 +159,7 @@ const Register: React.FC = () => {
             {/* Username */}
             <div className="form-group">
               <label htmlFor="username" className="form-label">
-                Ім'я користувача <span className="required">*</span>
+                {t.register.usernameLabel} <span className="required">*</span>
               </label>
               <input
                 id="username"
@@ -166,7 +167,7 @@ const Register: React.FC = () => {
                 type="text"
                 value={formData.username}
                 onChange={handleChange}
-                placeholder="Ваше ім'я на форумі"
+                placeholder={t.register.usernamePlaceholder}
                 className={`form-input ${fieldErrors.username ? 'error' : ''}`}
                 autoComplete="username"
                 maxLength={30}
@@ -179,7 +180,7 @@ const Register: React.FC = () => {
             {/* Email */}
             <div className="form-group">
               <label htmlFor="email" className="form-label">
-                Email адреса <span className="required">*</span>
+                {t.register.emailLabel} <span className="required">*</span>
               </label>
               <input
                 id="email"
@@ -187,7 +188,7 @@ const Register: React.FC = () => {
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="your@email.com"
+                placeholder={t.register.emailPlaceholder}
                 className={`form-input ${fieldErrors.email ? 'error' : ''}`}
                 autoComplete="email"
               />
@@ -199,7 +200,7 @@ const Register: React.FC = () => {
             {/* Role */}
             <div className="form-group">
               <label htmlFor="role" className="form-label">
-                Тип акаунту <span className="required">*</span>
+                {t.register.roleLabel} <span className="required">*</span>
               </label>
               <div className="role-selector">
                 <label className={`role-option ${formData.role === 'veteran' ? 'selected' : ''}`}>
@@ -213,8 +214,8 @@ const Register: React.FC = () => {
                   />
                   <span className="role-icon">🎖️</span>
                   <div className="role-info">
-                    <span className="role-name">Ветеран</span>
-                    <span className="role-desc">Учасник бойових дій</span>
+                    <span className="role-name">{t.register.roleVeteran}</span>
+                    <span className="role-desc">{t.register.roleVeteranDesc}</span>
                   </div>
                 </label>
                 <label className={`role-option ${formData.role === 'user' ? 'selected' : ''}`}>
@@ -228,8 +229,8 @@ const Register: React.FC = () => {
                   />
                   <span className="role-icon">👤</span>
                   <div className="role-info">
-                    <span className="role-name">Звичайний користувач</span>
-                    <span className="role-desc">Волонтер, родина, союзник</span>
+                    <span className="role-name">{t.register.roleUser}</span>
+                    <span className="role-desc">{t.register.roleUserDesc}</span>
                   </div>
                 </label>
               </div>
@@ -238,7 +239,7 @@ const Register: React.FC = () => {
             {/* Password */}
             <div className="form-group">
               <label htmlFor="password" className="form-label">
-                Пароль <span className="required">*</span>
+                {t.register.passwordLabel} <span className="required">*</span>
               </label>
               <div className="password-input-wrapper">
                 <input
@@ -247,7 +248,7 @@ const Register: React.FC = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Мінімум 6 символів"
+                  placeholder={t.register.passwordPlaceholder}
                   className={`form-input password-input ${fieldErrors.password ? 'error' : ''}`}
                   autoComplete="new-password"
                 />
@@ -283,7 +284,7 @@ const Register: React.FC = () => {
             {/* Confirm Password */}
             <div className="form-group">
               <label htmlFor="confirmPassword" className="form-label">
-                Підтвердження пароля <span className="required">*</span>
+                {t.register.confirmPasswordLabel} <span className="required">*</span>
               </label>
               <div className="password-input-wrapper">
                 <input
@@ -292,7 +293,7 @@ const Register: React.FC = () => {
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="Повторіть пароль"
+                  placeholder={t.register.confirmPasswordPlaceholder}
                   className={`form-input password-input ${fieldErrors.confirmPassword ? 'error' : ''}`}
                   autoComplete="new-password"
                 />
@@ -317,19 +318,19 @@ const Register: React.FC = () => {
               {loading ? (
                 <>
                   <div className="loading-spinner loading-spinner-sm" style={{ borderTopColor: 'white' }}></div>
-                  Реєстрація...
+                  {t.register.registering}
                 </>
               ) : (
-                'Зареєструватися'
+                t.register.submit
               )}
             </button>
           </form>
 
           <div className="auth-footer">
             <p>
-              Вже маєте акаунт?{' '}
+              {t.register.hasAccount}{' '}
               <Link to="/login" className="auth-link">
-                Увійти
+                {t.register.loginLink}
               </Link>
             </p>
           </div>

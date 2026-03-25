@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
-const rights = [
+const RIGHTS_UK = [
   {
     id: 1,
     icon: '🏥',
@@ -9,7 +10,7 @@ const rights = [
     color: '#ef4444',
     bgColor: '#fee2e2',
     description:
-      'Ветерани мають право на безоплатне медичне обслуговування у державних закладах охорони здоров\'я, включаючи спеціалізоване лікування, хірургічні операції та реабілітаційні заходи.',
+      "Ветерани мають право на безоплатне медичне обслуговування у державних закладах охорони здоров'я, включаючи спеціалізоване лікування, хірургічні операції та реабілітаційні заходи.",
     details: [
       'Безоплатне амбулаторне та стаціонарне лікування',
       'Безоплатне отримання ліків за рецептами лікаря',
@@ -26,10 +27,10 @@ const rights = [
     color: '#f59e0b',
     bgColor: '#fef3c7',
     description:
-      'Учасники бойових дій та інваліди війни мають право на знижку при оплаті комунальних послуг — газ, електрика, вода, опалення та квартирна плата.',
+      "Учасники бойових дій та інваліди війни мають право на знижку при оплаті комунальних послуг — газ, електрика, вода, опалення та квартирна плата.",
     details: [
       '50% знижка на оплату житлово-комунальних послуг',
-      'Пільги поширюються на членів сім\'ї, що проживають разом',
+      "Пільги поширюються на членів сім'ї, що проживають разом",
       'Право на безоплатний телефонний зв\'язок',
       'Зниження ставки земельного податку',
       'Пільги на придбання твердого палива',
@@ -140,7 +141,150 @@ const rights = [
   },
 ];
 
+const RIGHTS_EN = [
+  {
+    id: 1,
+    icon: '🏥',
+    title: 'Right to Free Medical Care',
+    color: '#ef4444',
+    bgColor: '#fee2e2',
+    description:
+      'Veterans are entitled to free medical services at state healthcare institutions, including specialized treatment, surgical operations, and rehabilitation measures.',
+    details: [
+      'Free outpatient and inpatient treatment',
+      'Free prescription medicines',
+      'Priority medical care',
+      'Free psychiatric assistance',
+      'Treatment of chronic conditions acquired during service',
+    ],
+    where: 'Contact your local doctor with your veteran ID',
+  },
+  {
+    id: 2,
+    icon: '💡',
+    title: 'Right to Utility Bill Benefits',
+    color: '#f59e0b',
+    bgColor: '#fef3c7',
+    description:
+      'Combat veterans and war invalids are entitled to discounts on utility bills — gas, electricity, water, heating, and rent.',
+    details: [
+      '50% discount on housing and utility services',
+      'Benefits extend to co-residing family members',
+      'Right to free telephone service',
+      'Reduced land tax rate',
+      'Benefits for purchasing solid fuel',
+    ],
+    where: 'Apply at your local social protection center or via the Diia app',
+  },
+  {
+    id: 3,
+    icon: '🦾',
+    title: 'Right to Free Prosthetics',
+    color: '#8b5cf6',
+    bgColor: '#f3e8ff',
+    description:
+      'Veterans who received wounds or disability as a result of combat operations are entitled to free prosthetics, including modern bionic and electronic prostheses.',
+    details: [
+      'Free manufacture and repair of prosthetic and orthopedic devices',
+      'Right to receive modern bionic prostheses',
+      'Free mobility aids (wheelchairs)',
+      'Hearing aids and other technical rehabilitation means',
+      'Prosthesis replacement upon wear',
+    ],
+    where: 'Obtain a referral at the hospital or through the military medical commission',
+  },
+  {
+    id: 4,
+    icon: '🏠',
+    title: 'Right to Priority Housing',
+    color: '#10b981',
+    bgColor: '#d1fae5',
+    description:
+      'Veterans who need improved housing conditions are entitled to priority housing from the state or compensation for construction costs.',
+    details: [
+      'Priority receipt of apartment or house',
+      'Preferential mortgage lending terms',
+      'Subsidies for construction or housing purchase',
+      'Land plots for construction',
+      'Interest-free loans for real estate purchase',
+    ],
+    where: 'Register with your local council or through the "eOselya" Program',
+  },
+  {
+    id: 5,
+    icon: '🌴',
+    title: 'Right to Additional Leave',
+    color: '#06b6d4',
+    bgColor: '#cffafe',
+    description:
+      'Veterans are entitled to additional paid annual leave, as well as free sanatorium treatment based on medical indications.',
+    details: [
+      'Additional annual leave from 14 to 25 calendar days',
+      'Right to take leave at a time convenient for the veteran',
+      'Free sanatorium treatment',
+      'Compensation for the cost of a sanatorium voucher if declined',
+      'Additional rest after rehabilitation treatment',
+    ],
+    where: 'Apply at your employer\'s HR department with your veteran ID',
+  },
+  {
+    id: 6,
+    icon: '📚',
+    title: 'Right to Free Education',
+    color: '#1a56db',
+    bgColor: '#dbeafe',
+    description:
+      'Veterans are entitled to free higher and vocational-technical education, as well as preferential admission to higher educational institutions.',
+    details: [
+      'Preferential admission to universities and colleges',
+      'Free education on state-funded places',
+      'Right to retraining at state expense',
+      'Veterans scholarship for students',
+      'Distance learning accommodating special needs',
+    ],
+    where: 'Submit documents marked "veteran" to the admissions committee',
+  },
+  {
+    id: 7,
+    icon: '💼',
+    title: 'Right to Employment Assistance',
+    color: '#64748b',
+    bgColor: '#f1f5f9',
+    description:
+      'The state guarantees veterans assistance in job searching, career guidance, and retraining. Employers who hire veterans receive benefits.',
+    details: [
+      'Free employment service assistance',
+      'Career counseling',
+      'Free retraining courses',
+      'Unemployment benefits paid at an increased rate',
+      'Reserved jobs for veterans',
+    ],
+    where: 'Contact your local employment center or the "Veteran at Work" platform',
+  },
+  {
+    id: 8,
+    icon: '⚖️',
+    title: 'Right to Free Legal Aid',
+    color: '#374151',
+    bgColor: '#f9fafb',
+    description:
+      'Veterans are entitled to free primary and secondary legal aid from the state, including legal consultations and court representation.',
+    details: [
+      'Free legal consultations',
+      'Court representation of interests',
+      'Assistance in drafting documents and applications',
+      'Consultations on social payments and benefits',
+      'Rights protection against unlawful employer actions',
+    ],
+    where: 'Free Legal Aid Centers (FLAC) in your city',
+  },
+];
+
 const RightsPage: React.FC = () => {
+  const { language, t } = useLanguage();
+
+  const rights = language === 'uk' ? RIGHTS_UK : RIGHTS_EN;
+
   return (
     <div style={{ minHeight: 'calc(100vh - 64px)', background: '#f8fafc' }}>
       {/* Hero */}
@@ -164,7 +308,7 @@ const RightsPage: React.FC = () => {
               fontWeight: '500',
               marginBottom: '1.25rem',
             }}>
-              ⚖️ Права ветеранів
+              ⚖️ {t.rights.hero.title}
             </div>
             <h1 style={{
               fontSize: '2.25rem',
@@ -174,12 +318,10 @@ const RightsPage: React.FC = () => {
               marginBottom: '1rem',
               lineHeight: '1.25',
             }}>
-              Знайте свої права.<br />
-              <span style={{ color: '#f59e0b' }}>Вони захищені законом.</span>
+              {t.rights.hero.title}
             </h1>
             <p style={{ fontSize: '1.125rem', color: '#94a3b8', lineHeight: '1.7', maxWidth: '600px' }}>
-              Повний перелік прав, пільг та гарантій для ветеранів України.
-              Кожне право підкріплене конкретними законами та інструкцією де його отримати.
+              {t.rights.hero.subtitle}
             </p>
           </div>
         </div>
@@ -196,7 +338,7 @@ const RightsPage: React.FC = () => {
           border: '1px solid #e2e8f0',
         }}>
           <h3 style={{ fontSize: '0.875rem', fontWeight: '700', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-            Перейти до розділу:
+            {t.rights.quickLinks}
           </h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {rights.map((right) => (
@@ -220,7 +362,6 @@ const RightsPage: React.FC = () => {
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
               >
                 <span>{right.icon}</span>
-                <span style={{ display: 'none' }}>{right.title.slice(0, 25)}</span>
               </a>
             ))}
           </div>
@@ -314,7 +455,7 @@ const RightsPage: React.FC = () => {
                 <span style={{ fontSize: '1rem', flexShrink: 0 }}>📍</span>
                 <div>
                   <div style={{ fontSize: '0.75rem', fontWeight: '700', color: right.color, marginBottom: '2px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Де оформити
+                    {t.rights.whereToApply}
                   </div>
                   <div style={{ fontSize: '0.8125rem', color: '#374151' }}>
                     {right.where}
@@ -339,13 +480,10 @@ const RightsPage: React.FC = () => {
           <span style={{ fontSize: '2rem', flexShrink: 0 }}>⚠️</span>
           <div>
             <h4 style={{ fontSize: '1rem', fontWeight: '700', color: '#92400e', marginBottom: '8px' }}>
-              Важливо знати
+              {t.rights.important.title}
             </h4>
             <p style={{ fontSize: '0.875rem', color: '#78350f', lineHeight: '1.7' }}>
-              Для реалізації більшості прав необхідно мати <strong>посвідчення ветерана</strong> встановленого зразка.
-              Якщо у вас виникають труднощі з оформленням документів або відмовляють у наданні пільг —
-              зверніться до розділу <Link to="/?category=legal" style={{ color: '#92400e', fontWeight: '600' }}>«Правова допомога»</Link> на нашому форумі
-              або до <strong>Безоплатної правової допомоги</strong> за номером{' '}
+              {t.rights.important.desc}{' '}
               <a href="tel:0800213103" style={{ color: '#92400e', fontWeight: '700' }}>0 800 213 103</a>.
             </p>
           </div>
@@ -353,8 +491,8 @@ const RightsPage: React.FC = () => {
 
         {/* Actions */}
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2.5rem', flexWrap: 'wrap' }}>
-          <Link to="/laws" className="btn btn-primary btn-lg">Закони України →</Link>
-          <Link to="/?category=benefits" className="btn btn-outline btn-lg">Соціальні виплати на форумі</Link>
+          <Link to="/laws" className="btn btn-primary btn-lg">{t.rights.readLaws.replace('←', '').trim()} →</Link>
+          <Link to="/?category=benefits" className="btn btn-outline btn-lg">{t.footer.socialPayments}</Link>
         </div>
       </div>
     </div>

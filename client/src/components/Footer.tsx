@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
 const Footer: React.FC = () => {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -16,8 +18,7 @@ const Footer: React.FC = () => {
               <span className="footer-logo-text">Форум Ветеранів</span>
             </Link>
             <p className="footer-desc">
-              Спільнота підтримки та обміну досвідом для ветеранів України.
-              Разом ми сильніші.
+              {t.footer.motto}
             </p>
             <div className="footer-motto">
               <span>🌻</span>
@@ -27,34 +28,33 @@ const Footer: React.FC = () => {
 
           {/* Navigation */}
           <div className="footer-section">
-            <h4 className="footer-section-title">Навігація</h4>
+            <h4 className="footer-section-title">{t.footer.navigation}</h4>
             <ul className="footer-links">
-              <li><Link to="/">Головна</Link></li>
-              <li><Link to="/rights">Права ветеранів</Link></li>
-              <li><Link to="/laws">Законодавство</Link></li>
-              <li><Link to="/info">Правила форуму</Link></li>
+              <li><Link to="/">{t.nav.forum}</Link></li>
+              <li><Link to="/rights">{t.footer.rights}</Link></li>
+              <li><Link to="/laws">{t.footer.laws}</Link></li>
+              <li><Link to="/info">{t.footer.rules}</Link></li>
             </ul>
           </div>
 
           {/* Categories */}
           <div className="footer-section">
-            <h4 className="footer-section-title">Категорії</h4>
+            <h4 className="footer-section-title">{t.footer.categories}</h4>
             <ul className="footer-links">
-              <li><Link to="/?category=general">💬 Загальні питання</Link></li>
-              <li><Link to="/?category=legal">⚖️ Правова допомога</Link></li>
-              <li><Link to="/?category=medical">🏥 Медична реабілітація</Link></li>
-              <li><Link to="/?category=psychology">🧠 Психологічна підтримка</Link></li>
-              <li><Link to="/?category=benefits">💰 Соціальні виплати</Link></li>
+              <li><Link to="/?category=general">💬 {t.footer.generalQuestions}</Link></li>
+              <li><Link to="/?category=legal">⚖️ {t.footer.legalHelp}</Link></li>
+              <li><Link to="/?category=medical">🏥 {t.footer.medicalRehab}</Link></li>
+              <li><Link to="/?category=benefits">💰 {t.footer.socialPayments}</Link></li>
             </ul>
           </div>
 
           {/* Help */}
           <div className="footer-section">
-            <h4 className="footer-section-title">Корисні ресурси</h4>
+            <h4 className="footer-section-title">{t.footer.resources}</h4>
             <ul className="footer-links">
               <li>
                 <a href="https://mva.gov.ua" target="_blank" rel="noopener noreferrer">
-                  Міністерство у справах ветеранів
+                  {t.footer.ministry}
                 </a>
               </li>
               <li>
@@ -64,12 +64,12 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="https://zakon.rada.gov.ua" target="_blank" rel="noopener noreferrer">
-                  Законодавство України
+                  {t.footer.laws}
                 </a>
               </li>
               <li>
                 <a href="tel:1595">
-                  📞 Гаряча лінія: 1595
+                  📞 {t.footer.hotline}
                 </a>
               </li>
             </ul>
@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} Форум Ветеранів України. Усі права захищено.</p>
+          <p>{t.footer.copyright.replace('{year}', currentYear.toString())}</p>
           <p className="footer-bottom-note">
             Зроблено з ❤️ для тих, хто захищав та захищає Україну
           </p>

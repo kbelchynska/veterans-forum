@@ -4,6 +4,7 @@ import { Post, Comment } from '../types';
 import { postsApi, commentsApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import CommentItem from '../components/CommentItem';
 import './PostDetail.css';
 
@@ -11,6 +12,7 @@ const PostDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const { t, language } = useLanguage();
 
   const [post, setPost] = useState<Post | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -30,7 +32,7 @@ const PostDetail: React.FC = () => {
         const res = await postsApi.getById(id);
         setPost(res.data);
       } catch {
-        setPostError('Публікацію не знайдено або сталася помилка.');
+        setPostError(t.postDetail.postNotFound);
       } finally {
         setPostLoading(false);
       }
@@ -53,7 +55,7 @@ const PostDetail: React.FC = () => {
 
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('uk-UA', {
+    return date.toLocaleDateString(language === 'uk' ? 'uk-UA' : 'en-US', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -73,9 +75,9 @@ const PostDetail: React.FC = () => {
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'veteran': return 'Ветеран';
-      case 'admin': return 'Адміністратор';
-      default: return 'Користувач';
+      case 'veteran': return t.common.veteran;
+      case 'admin': return t.common.admin;
+      default: return t.common.user;
     }
   };
 
@@ -110,7 +112,7 @@ const PostDetail: React.FC = () => {
 
   const handleDeletePost = async () => {
     if (!post || !id) return;
-    if (!window.confirm('Ви впевнені, що хочете видалити цю публікацію? Ця дія незворотна.')) return;
+    if (!window.confirm(t.postDetail.deleteConfirm)) return;
 
     setDeleteLoading(true);
     try {
@@ -130,7 +132,7 @@ const PostDetail: React.FC = () => {
     return (
       <div className="post-detail-loading">
         <div className="loading-spinner"></div>
-        <p>Завантаження публікації...</p>
+        <p>{t.common.loading}</p>
       </div>
     );
   }
@@ -141,10 +143,10 @@ const PostDetail: React.FC = () => {
         <div className="container">
           <div className="error-state">
             <span className="empty-state-icon">😔</span>
-            <h2>{postError || 'Публікацію не знайдено'}</h2>
-            <p>Можливо, публікацію було видалено або вона не існує.</p>
+            <h2>{postError || t.common.notFound}</h2>
+            <p>{t.postDetail.postNotFoundDesc}</p>
             <Link to="/" className="btn btn-primary">
-              ← Повернутися на головну
+              ← {t.postDetail.backToForum}
             </Link>
           </div>
         </div>
@@ -160,7 +162,7 @@ const PostDetail: React.FC = () => {
           <article className="post-detail-main">
             {/* Breadcrumb */}
             <nav className="breadcrumb">
-              <Link to="/" className="breadcrumb-link">Форум</Link>
+              <Link to="/" className="breadcrumb-link">{t.nav.forum}</Link>
               <span className="breadcrumb-sep">›</span>
               <Link
                 to={`/?category=${post.category?.slug}`}
@@ -200,11 +202,11 @@ const PostDetail: React.FC = () => {
                   </span>
                   <span className="meta-item">
                     <span>👁</span>
-                    {post.views} переглядів
+                    {post.views} {t.postDetail.views}
                   </span>
                   <span className="meta-item">
                     <span>💬</span>
-                    {comments.length} коментарів
+                    {comments.length} {t.postDetail.comments}
                   </span>
                 </div>
               </div>
@@ -226,7 +228,7 @@ const PostDetail: React.FC = () => {
             {/* Tags */}
             {post.tags && post.tags.length > 0 && (
               <div className="post-detail-tags">
-                <span className="post-tags-label">Теги:</span>
+                <span className="post-tags-label">{t.postDetail.tags}:</span>
                 <div className="post-tags-list">
                   {post.tags.map((tag, idx) => (
                     <span key={idx} className="tag">#{tag}</span>
@@ -243,7 +245,7 @@ const PostDetail: React.FC = () => {
                   disabled={deleteLoading}
                   className="btn btn-danger btn-sm"
                 >
-                  {deleteLoading ? 'Видалення...' : '🗑 Видалити публікацію'}
+                  {deleteLoading ? t.postDetail.deleting : `🗑 ${t.postDetail.deletePost}`}
                 </button>
               </div>
             )}
@@ -252,7 +254,7 @@ const PostDetail: React.FC = () => {
             <section className="comments-section">
               <div className="comments-header">
                 <h2 className="comments-title">
-                  Коментарі
+                  {t.postDetail.commentsSection}
                   <span className="comments-count">({comments.length})</span>
                 </h2>
               </div>
@@ -269,7 +271,7 @@ const PostDetail: React.FC = () => {
                     <textarea
                       value={commentText}
                       onChange={(e) => setCommentText(e.target.value)}
-                      placeholder="Напишіть коментар..."
+                      placeholder={t.postDetail.commentPlaceholder}
                       className="form-textarea comment-textarea"
                       rows={3}
                       required
@@ -281,14 +283,14 @@ const PostDetail: React.FC = () => {
                     )}
                     <div className="comment-form-footer">
                       <span className="comment-char-count">
-                        {commentText.length}/1000
+                        {commentText.length}/1000 {t.postDetail.chars}
                       </span>
                       <button
                         type="submit"
                         disabled={commentSubmitting || !commentText.trim()}
                         className="btn btn-primary btn-sm"
                       >
-                        {commentSubmitting ? 'Надсилання...' : 'Надіслати коментар'}
+                        {commentSubmitting ? t.postDetail.sending : t.postDetail.submitComment}
                       </button>
                     </div>
                   </div>
@@ -296,8 +298,9 @@ const PostDetail: React.FC = () => {
               ) : (
                 <div className="comment-login-prompt">
                   <p>
-                    <Link to="/login">Увійдіть</Link> або{' '}
-                    <Link to="/register">зареєструйтеся</Link>, щоб залишити коментар.
+                    <Link to="/login">{t.postDetail.loginBtn}</Link> {t.postDetail.orText}{' '}
+                    <Link to="/register">{t.postDetail.registerLink}</Link>{', '}
+                    {t.postDetail.loginToComment.toLowerCase()}.
                   </p>
                 </div>
               )}
@@ -306,12 +309,12 @@ const PostDetail: React.FC = () => {
               {commentsLoading ? (
                 <div className="loading-section">
                   <div className="loading-spinner loading-spinner-sm"></div>
-                  <span>Завантаження коментарів...</span>
+                  <span>{t.common.loading}</span>
                 </div>
               ) : comments.length === 0 ? (
                 <div className="comments-empty">
                   <span>💬</span>
-                  <p>Поки що немає коментарів. Будьте першим!</p>
+                  <p>{t.postDetail.noComments} {t.postDetail.beFirst}</p>
                 </div>
               ) : (
                 <div className="comments-list">
@@ -330,7 +333,7 @@ const PostDetail: React.FC = () => {
           {/* Sidebar */}
           <aside className="post-detail-sidebar">
             <div className="sidebar-card">
-              <h3 className="sidebar-card-title">Про автора</h3>
+              <h3 className="sidebar-card-title">{t.postDetail.author}</h3>
               <div className="sidebar-author">
                 <div className="avatar avatar-lg sidebar-author-avatar">
                   {getInitials(post.author?.username || 'U')}
@@ -344,13 +347,17 @@ const PostDetail: React.FC = () => {
               </div>
               {post.author?.createdAt && (
                 <p className="sidebar-author-joined">
-                  Учасник з {new Date(post.author.createdAt).toLocaleDateString('uk-UA', { month: 'long', year: 'numeric' })}
+                  {t.postDetail.memberSince}{' '}
+                  {new Date(post.author.createdAt).toLocaleDateString(
+                    language === 'uk' ? 'uk-UA' : 'en-US',
+                    { month: 'long', year: 'numeric' }
+                  )}
                 </p>
               )}
             </div>
 
             <div className="sidebar-card">
-              <h3 className="sidebar-card-title">Розділ</h3>
+              <h3 className="sidebar-card-title">{t.postDetail.category}</h3>
               <Link
                 to={`/?category=${post.category?.slug}`}
                 className="sidebar-category-link"
@@ -365,11 +372,11 @@ const PostDetail: React.FC = () => {
 
             <div className="sidebar-card">
               <Link to="/" className="btn btn-outline w-full">
-                ← Усі публікації
+                ← {t.postDetail.backToForum}
               </Link>
               {isAuthenticated && (
                 <Link to="/create-post" className="btn btn-primary w-full mt-4">
-                  + Написати пост
+                  + {t.nav.createPost}
                 </Link>
               )}
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Post } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 import './PostCard.css';
 
 interface PostCardProps {
@@ -8,6 +9,8 @@ interface PostCardProps {
 }
 
 const PostCard: React.FC<PostCardProps> = ({ post }) => {
+  const { t } = useLanguage();
+
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
     return date.toLocaleDateString('uk-UA', {
@@ -29,9 +32,9 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
   const getRoleBadge = (role: string) => {
     switch (role) {
       case 'veteran':
-        return <span className="badge badge-veteran">Ветеран</span>;
+        return <span className="badge badge-veteran">{t.common.veteran}</span>;
       case 'admin':
-        return <span className="badge badge-admin">Адмін</span>;
+        return <span className="badge badge-admin">{t.common.admin}</span>;
       default:
         return null;
     }
@@ -91,7 +94,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
           </div>
         </div>
         <Link to={`/posts/${post._id}`} className="btn btn-outline btn-sm post-card-read-btn">
-          Читати →
+          {t.postCard.readMore} →
         </Link>
       </div>
     </article>

@@ -3,10 +3,12 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Category } from '../types';
 import { postsApi, categoriesApi } from '../services/api';
 import { getErrorMessage } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './CreatePost.css';
 
 const CreatePost: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -23,7 +25,7 @@ const CreatePost: React.FC = () => {
         const res = await categoriesApi.getAll();
         setCategories(res.data);
       } catch {
-        setError('Не вдалося завантажити категорії.');
+        setError(t.createPost.validation.loadError);
       } finally {
         setCategoriesLoading(false);
       }
@@ -44,23 +46,23 @@ const CreatePost: React.FC = () => {
     setError('');
 
     if (!title.trim()) {
-      setError('Введіть заголовок публікації.');
+      setError(t.createPost.validation.titleRequired);
       return;
     }
     if (title.trim().length < 5) {
-      setError('Заголовок має містити мінімум 5 символів.');
+      setError(t.createPost.validation.titleMin);
       return;
     }
     if (!content.trim()) {
-      setError('Введіть зміст публікації.');
+      setError(t.createPost.validation.contentRequired);
       return;
     }
     if (content.trim().length < 10) {
-      setError('Зміст має містити мінімум 10 символів.');
+      setError(t.createPost.validation.contentMin);
       return;
     }
     if (!selectedCategory) {
-      setError('Виберіть категорію.');
+      setError(t.createPost.validation.categoryRequired);
       return;
     }
 
@@ -89,11 +91,11 @@ const CreatePost: React.FC = () => {
           <div className="create-post-main">
             <div className="create-post-header">
               <Link to="/" className="create-post-back">
-                ← Назад до форуму
+                ← {t.postDetail.backToForum}
               </Link>
-              <h1 className="create-post-title">Нова публікація</h1>
+              <h1 className="create-post-title">{t.createPost.title}</h1>
               <p className="create-post-subtitle">
-                Поділіться своїм досвідом, задайте питання або допоможіть іншим
+                {t.createPost.subtitle}
               </p>
             </div>
 
@@ -108,27 +110,27 @@ const CreatePost: React.FC = () => {
               {/* Title */}
               <div className="form-group">
                 <label htmlFor="title" className="form-label">
-                  Заголовок <span className="required">*</span>
+                  {t.createPost.titleLabel} <span className="required">*</span>
                 </label>
                 <input
                   id="title"
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Введіть заголовок вашої публікації..."
+                  placeholder={t.createPost.titlePlaceholder}
                   className={`form-input ${error && !title.trim() ? 'error' : ''}`}
                   maxLength={200}
                   required
                 />
                 <div className="form-hint">
-                  <span>{title.length}/200 символів</span>
+                  <span>{title.length}/200 {t.postDetail.chars}</span>
                 </div>
               </div>
 
               {/* Category */}
               <div className="form-group">
                 <label htmlFor="category" className="form-label">
-                  Категорія <span className="required">*</span>
+                  {t.createPost.categoryLabel} <span className="required">*</span>
                 </label>
                 {categoriesLoading ? (
                   <div className="skeleton" style={{ height: '48px', borderRadius: '8px' }}></div>
@@ -140,7 +142,7 @@ const CreatePost: React.FC = () => {
                     className="form-select"
                     required
                   >
-                    <option value="">Виберіть категорію...</option>
+                    <option value="">{t.createPost.categorySelect}</option>
                     {categories.map((cat) => (
                       <option key={cat._id} value={cat._id}>
                         {cat.icon} {cat.name}
@@ -153,22 +155,22 @@ const CreatePost: React.FC = () => {
               {/* Content */}
               <div className="form-group">
                 <label htmlFor="content" className="form-label">
-                  Зміст публікації <span className="required">*</span>
+                  {t.createPost.contentLabel} <span className="required">*</span>
                 </label>
                 <textarea
                   id="content"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="Опишіть вашу ситуацію, питання або досвід докладно. Чим більше деталей ви надасте, тим більш корисні відповіді ви отримаєте..."
+                  placeholder={t.createPost.contentPlaceholder}
                   className="form-textarea create-post-textarea"
                   rows={12}
                   required
                   minLength={10}
                 />
                 <div className="form-hint">
-                  <span>{content.length} символів</span>
+                  <span>{content.length} {t.postDetail.chars}</span>
                   {content.length < 10 && content.length > 0 && (
-                    <span className="form-error"> — мінімум 10 символів</span>
+                    <span className="form-error"> {t.createPost.contentMinHint}</span>
                   )}
                 </div>
               </div>
@@ -176,18 +178,18 @@ const CreatePost: React.FC = () => {
               {/* Tags */}
               <div className="form-group">
                 <label htmlFor="tags" className="form-label">
-                  Теги <span className="form-optional">(необов'язково)</span>
+                  {t.createPost.tagsLabel} <span className="form-optional">{t.createPost.tagsOptional}</span>
                 </label>
                 <input
                   id="tags"
                   type="text"
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
-                  placeholder="ветеран, реабілітація, пільги (розділіть комами)"
+                  placeholder={t.createPost.tagsPlaceholder}
                   className="form-input"
                 />
                 <div className="form-hint">
-                  Введіть теги через кому або пробіл. Максимум 10 тегів.
+                  {t.createPost.tagsHint}
                 </div>
                 {tagsInput && (
                   <div className="tags-preview">
@@ -206,7 +208,7 @@ const CreatePost: React.FC = () => {
                   className="btn btn-ghost"
                   disabled={submitting}
                 >
-                  Скасувати
+                  {t.createPost.cancel}
                 </button>
                 <button
                   type="submit"
@@ -216,10 +218,10 @@ const CreatePost: React.FC = () => {
                   {submitting ? (
                     <>
                       <div className="loading-spinner loading-spinner-sm" style={{ borderTopColor: 'white' }}></div>
-                      Публікація...
+                      {t.createPost.publishing}
                     </>
                   ) : (
-                    '📝 Опублікувати'
+                    `📝 ${t.createPost.submit}`
                   )}
                 </button>
               </div>
@@ -229,52 +231,42 @@ const CreatePost: React.FC = () => {
           {/* Tips Sidebar */}
           <aside className="create-post-sidebar">
             <div className="tips-card">
-              <h3 className="tips-title">💡 Поради для хорошої публікації</h3>
+              <h3 className="tips-title">💡 {t.createPost.tips.title}</h3>
               <ul className="tips-list">
                 <li>
                   <span className="tip-icon">✅</span>
-                  <span>Вказуйте чіткий та конкретний заголовок</span>
+                  <span>{t.createPost.tips.tip1}</span>
                 </li>
                 <li>
                   <span className="tip-icon">✅</span>
-                  <span>Описуйте вашу ситуацію детально</span>
+                  <span>{t.createPost.tips.tip2}</span>
                 </li>
                 <li>
                   <span className="tip-icon">✅</span>
-                  <span>Вибирайте правильну категорію</span>
+                  <span>{t.createPost.tips.tip3}</span>
                 </li>
                 <li>
                   <span className="tip-icon">✅</span>
-                  <span>Додавайте теги для кращого пошуку</span>
-                </li>
-                <li>
-                  <span className="tip-icon">✅</span>
-                  <span>Будьте ввічливими та поважайте інших</span>
-                </li>
-                <li>
-                  <span className="tip-icon">❌</span>
-                  <span>Не публікуйте особисті дані</span>
-                </li>
-                <li>
-                  <span className="tip-icon">❌</span>
-                  <span>Не розповсюджуйте дезінформацію</span>
+                  <span>{t.createPost.tips.tip4}</span>
                 </li>
               </ul>
             </div>
 
             <div className="tips-card">
-              <h3 className="tips-title">📋 Правила форуму</h3>
+              <h3 className="tips-title">📋 {t.nav.rules}</h3>
               <p className="tips-text">
-                Перш ніж публікувати, ознайомтесь із{' '}
-                <Link to="/info" className="tips-link">правилами форуму</Link>.
+                {t.createPost.rulesReminder}{' '}
+                <Link to="/info" className="tips-link">{t.createPost.rulesLink}</Link>.
               </p>
             </div>
 
             <div className="tips-card tips-card-blue">
-              <h3 className="tips-title">🆘 Потрібна термінова допомога?</h3>
+              <h3 className="tips-title">{t.createPost.urgentHelp}</h3>
               <p className="tips-text">
-                Гаряча лінія підтримки ветеранів:{' '}
-                <a href="tel:1595" className="tips-phone">1595</a>
+                {t.createPost.tips.hotline.split(':')[0]}:{' '}
+                <a href="tel:0800213160" className="tips-phone">
+                  {t.createPost.tips.hotline.split(':')[1]}
+                </a>
               </p>
             </div>
           </aside>

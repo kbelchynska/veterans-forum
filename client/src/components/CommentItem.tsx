@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Comment } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { commentsApi } from '../services/api';
 import { getErrorMessage } from '../context/AuthContext';
 
@@ -11,6 +12,7 @@ interface CommentItemProps {
 
 const CommentItem: React.FC<CommentItemProps> = ({ comment, onDelete }) => {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState('');
 
@@ -37,9 +39,9 @@ const CommentItem: React.FC<CommentItemProps> = ({ comment, onDelete }) => {
   const getRoleBadge = (role: string) => {
     switch (role) {
       case 'veteran':
-        return <span className="badge badge-veteran" style={{ fontSize: '0.65rem' }}>Ветеран</span>;
+        return <span className="badge badge-veteran" style={{ fontSize: '0.65rem' }}>{t.common.veteran}</span>;
       case 'admin':
-        return <span className="badge badge-admin" style={{ fontSize: '0.65rem' }}>Адмін</span>;
+        return <span className="badge badge-admin" style={{ fontSize: '0.65rem' }}>{t.common.admin}</span>;
       default:
         return null;
     }
@@ -48,7 +50,7 @@ const CommentItem: React.FC<CommentItemProps> = ({ comment, onDelete }) => {
   const canDelete = user && (user._id === comment.author?._id || user.role === 'admin');
 
   const handleDelete = async () => {
-    if (!window.confirm('Ви впевнені, що хочете видалити цей коментар?')) return;
+    if (!window.confirm(t.comment.deleteConfirm)) return;
     setDeleting(true);
     setError('');
     try {
@@ -81,7 +83,7 @@ const CommentItem: React.FC<CommentItemProps> = ({ comment, onDelete }) => {
                 onClick={handleDelete}
                 disabled={deleting}
                 className="comment-delete-btn"
-                title="Видалити коментар"
+                title={t.comment.delete}
               >
                 {deleting ? '...' : '✕'}
               </button>
